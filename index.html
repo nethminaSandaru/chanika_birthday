@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160d20">
+  <meta name="description" content="A little birthday surprise made with warmth for Chanika.">
+  <title>A Little Something for Chanika ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <audio id="birthdaySong" src="assets/love-me-like-you-do.mp3" preload="auto" loop></audio>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main id="app">
+    <section class="screen active" id="welcome">
+      <div class="eyebrow">A small surprise, made with care</div>
+      <div class="hero-sparkle">✦</div>
+      <h1>Something lovely<br><em>is waiting for you.</em></h1>
+      <p class="intro">A little birthday journey, just for you, Chanika.</p>
+      <div class="gate-card">
+        <div class="lock-icon">♡</div>
+        <h2>One little question</h2>
+        <p>Enter your birthday to open your surprise.</p>
+        <label for="birthdayInput">Your date of birth</label>
+        <input id="birthdayInput" type="date" autocomplete="bday">
+        <p class="error" id="dateError" role="alert"></p>
+        <button class="primary" id="openSurprise">Unlock my surprise <span>→</span></button>
+        <small>A date only you know… or perhaps not so secret after all. ♡</small>
+      </div>
+      <div class="tiny-footer">Made with a little courage and a lot of kindness.</div>
+    </section>
+
+    <section class="screen" id="countdown">
+      <div class="eyebrow">For a moment, the world can wait</div>
+      <h1 class="count-heading">Make a little wish…</h1>
+      <p class="muted">Your birthday moment is almost here.</p>
+      <div class="count-number" id="countNumber">5</div>
+      <div class="count-dots"><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="song-note">♪ A song for this little moment</p>
+      <button class="sound-toggle" id="soundToggle" type="button">♫ Play the music</button>
+    </section>
+
+    <section class="screen" id="candles">
+      <div class="eyebrow">A wish is a beautiful beginning</div>
+      <h1 class="section-heading">Make a wish, Chanika</h1>
+      <p class="muted">May the year ahead bring you reasons to smile.</p>
+      <div class="candle-scene">
+        <div class="glow"></div>
+        <div class="candle c1"><span class="flame"></span></div>
+        <div class="candle c2"><span class="flame"></span></div>
+        <div class="candle c3"><span class="flame"></span></div>
+        <div class="cake"><div class="icing"></div><div class="cake-line"></div></div>
+        <div class="cake-plate"></div>
+      </div>
+      <h2 class="script-message">Happy Birthday, Chanika!</h2>
+      <p class="muted">May every candlelight carry a lovely hope.</p>
+      <button class="primary next" data-next="sunrise">Continue the little journey <span>→</span></button>
+    </section>
+
+    <section class="screen" id="sunrise">
+      <div class="eyebrow">A new year, a new sunrise</div>
+      <h1 class="section-heading">May beautiful things find you.</h1>
+      <div class="sunrise-scene" aria-label="A sunrise rising behind layered mountains">
+        <div class="sun"></div><div class="mountain back"></div><div class="mountain middle"></div><div class="mountain front"></div>
+        <div class="sun-path"></div>
+      </div>
+      <h2 class="sunrise-title">A new chapter begins…</h2>
+      <p class="sunrise-copy">May your days be bright, your heart be peaceful, and your dreams keep finding their way to you.</p>
+      <button class="primary next" data-next="hearts">Keep going <span>→</span></button>
+    </section>
+
+    <section class="screen" id="hearts">
+      <div class="heart-rain" aria-hidden="true"></div>
+      <div class="eyebrow">A little celebration from the heart</div>
+      <h1 class="section-heading">A shower of good wishes</h1>
+      <div class="floating-cake">🎂</div>
+      <p class="heart-message">May happiness land softly on your days,<br>and may you always have something to look forward to.</p>
+      <div class="cake-row"><span>🧁</span><span>🍰</span><span>🧁</span></div>
+      <button class="primary next" data-next="wishes">I have something to tell you <span>→</span></button>
+    </section>
+
+    <section class="screen" id="wishes">
+      <div class="eyebrow">Six little notes, chosen for you</div>
+      <h1 class="section-heading">A bear-y special collection 🧸</h1>
+      <p class="muted">Choose a little bear to open a birthday note.</p>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Your wishes opened</span><strong id="wishProgressText">0 of 6</strong></div>
+        <div class="progress-track"><div class="progress-fill" id="wishProgress"></div></div>
+      </div>
+      <div class="bear-grid" id="bearGrid"></div>
+      <div class="wish-panel" id="wishPanel" aria-live="polite">
+        <div class="wish-placeholder">Your first note is waiting. Pick a bear above. ♡</div>
+      </div>
+      <button class="primary next hidden" id="toBook" data-next="book">Read the memory book <span>→</span></button>
+    </section>
+
+    <section class="screen" id="book">
+      <div class="eyebrow">A keepsake of six little thoughts</div>
+      <h1 class="section-heading">The little book of Chanika</h1>
+      <p class="muted">Turn through the pages whenever you need a gentle smile.</p>
+      <div class="book-shell">
+        <button class="book-arrow" id="prevPage" aria-label="Previous page">‹</button>
+        <article class="book-page">
+          <div class="book-page-number" id="bookNumber">01 / 06</div>
+          <img id="bookImage" src="assets/image1.jpeg" alt="A photo for this birthday memory">
+          <div class="book-content"><div class="book-kicker" id="bookKicker">A note for you</div><h2 id="bookTitle"></h2><p id="bookText"></p></div>
+        </article>
+        <button class="book-arrow" id="nextPage" aria-label="Next page">›</button>
+      </div>
+      <div class="book-dots" id="bookDots"></div>
+      <button class="primary" id="finishBook">Close the little book <span>→</span></button>
+    </section>
+
+    <section class="screen" id="finale">
+      <div class="final-stars">✦　✧　♡　✧　✦</div>
+      <div class="eyebrow">One last thing</div>
+      <h1 class="final-title">Happy Birthday,<br><em>Chanika.</em></h1>
+      <div class="final-divider">♡</div>
+      <p class="final-note">I hope this little surprise made you smile. I wanted to make something thoughtful for you—not to expect anything in return, but simply because you deserve a lovely birthday and a year full of good things.</p>
+      <p class="final-note">We may only be getting to know each other, but I would be happy to know you a little more, at your own pace. If this brought even a small smile to your face, that is already a lovely gift to me.</p>
+      <p class="signature">With warm wishes,<br><span>Someone who wanted to make your day special ♡</span></p>
+      <button class="quiet-button" id="restart">Visit the surprise again ↻</button>
+      <div class="tiny-footer">The best wishes are the ones freely given.</div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
